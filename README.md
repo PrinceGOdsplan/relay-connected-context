@@ -1,6 +1,6 @@
 # Relay
 
-Local graph-backed handoffs for coding agents.
+Relay keeps project decisions, evidence and next steps together so another coding agent can pick up the work. Start a task, record a milestone, and create a handoff that links back to its sources.
 
 ## Install and try
 
@@ -33,7 +33,17 @@ Windows launcher: extract the source ZIP, run **Install Relay.cmd**, then **Laun
 
 Relay uses one persistent embedded Relate directory per Git project at `.relay/graph`. It links tasks, rules, dependencies, files, reports and handoffs, and keeps that context across sessions. Graph edges link back to their source report. Agent reports and Git observations are labeled separately.
 
-The fixture uses synthetic data and requires no model API key. Keep `.relay` out of Git; it contains local credentials.
+The sample graph connects a password-reset task to an email dependency and a token-expiry rule. Open either edge to see the original fixture report. The fixture needs no API key. Keep `.relay` out of Git; it contains local credentials.
+
+## Use Relay in your project
+
+```sh
+relay connect cursor
+relay start "Build the task tracker"
+relay dashboard
+```
+
+Or use `relay connect codex`. In the dashboard, add the goal under **Shared direction**, record progress in **Activity**, and choose **Create handoff** when you switch sessions.
 
 ## Guides
 

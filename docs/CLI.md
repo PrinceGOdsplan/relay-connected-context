@@ -24,4 +24,11 @@ Global flags `--repo` and `--port` go before the command.
 | Inspect a report | `relay review REPORT_ID` / `relay track report REPORT_ID --limit 20` |
 | Export JSON | `relay export --format json --output relay-export.json` |
 
-Use `--task TASK_ID` where supported. Choose a new handoff filename to avoid overwriting. When piping handoff output, read its JSON `id` field.
+## Record and pass on a milestone
+
+```sh
+relay report --text "Task storage is ready. Next: add the CLI."
+relay handoff --output handoff.md
+```
+
+The handoff includes the active task, recorded reports, related evidence, and observed Git state. Use `--task TASK_ID` where supported. Choose a new handoff filename to avoid overwriting. When piping handoff output, read its JSON `id` field.
