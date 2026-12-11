@@ -38,7 +38,7 @@ After installing Relay and Git, run `python examples/demo_seed.py` from this fol
 
 ## Development disclosure
 
-OpenAI Codex assisted with project design, implementation, testing and documentation. The project owner should verify the final submission's complete AI-use, third-party and prior-work disclosures. Relay's storage and deterministic review checks do not require an AI model or an API key.
+I designed Relay's product direction and workflow. I used AI tools, including OpenAI Codex, to assist with development and testing. Relay's storage and deterministic review checks do not require an AI model or an API key.
 
 ## Get started
 
@@ -166,3 +166,4 @@ python -m unittest discover -s tests -v
 ```
 
 The end-to-end service test requires loopback socket access and Git. Tests cover Relate persistence, graph isolation, report validation, Git snapshots, MCP protocol handling and a local HTTP handoff. They do not establish real-client compatibility or improved agent outcomes.
+
