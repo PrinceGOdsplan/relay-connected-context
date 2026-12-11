@@ -2,6 +2,47 @@
 
 Relay is a local context hub for carrying work between coding-agent sessions. It stores task reports, Git observations and handoffs in a persistent Relate graph. Agent reports are claims; Git status is independently observed workspace evidence, not proof of authorship.
 
+## Quick start for judges
+
+1. Clone or download this repository. From its root, with Python 3.10+ and Git available, create and activate a virtual environment:
+
+   ```text
+   python -m venv .venv
+   ```
+
+   On Windows PowerShell, use `.\.venv\Scripts\Activate.ps1`. On macOS or Linux, use `source .venv/bin/activate`. If PowerShell blocks activation, run `$env:Path = (Resolve-Path .\.venv\Scripts).Path + ';' + $env:Path` from the Relay checkout to make the virtual environment available in this terminal without an execution-policy change. Where the interpreter is named `python3`, substitute that for the first command.
+
+2. Install from this checkout and generate a repeatable, clearly labeled example:
+
+   ```text
+   python -m pip install .
+   python examples/demo_seed.py
+   ```
+
+3. Replace `DEMO_PROJECT_PATH` with the absolute `project` path printed by the script. Open the graph, a report-backed relationship, or the dashboard:
+
+   ```text
+   cd "DEMO_PROJECT_PATH"
+   relay graph --depth 2
+   relay related --depth 2
+   relay dashboard
+   ```
+
+   In the dashboard, select **Show graph**, then **View source report** beside an edge. To confirm persistence, run `relay down` and then `relay graph --depth 2` in the same project directory. The graph command restarts the local service and reads the same store. Run `relay down` once more when finished. The fixture does not require an AI model, agent login or paid API key.
+
+## How Relay uses Relate
+
+**Mode:** An embedded persistent directory per Git project, at **`.relay/graph`**. Relay uses directory mode so a stopped or replaced coding session can reopen the same context, without depending on a hosted database or the previous agent’s chat. A local Relay service coordinates access; avoid opening its live database files from a second process.
+
+**What the graph connects:** A project contains tasks. Reports describe work on a task and supply source-linked claims about decisions, files, rules and dependencies. Handoffs connect to those reports and to observed Git snapshots. A graph query can follow a task to its rule or dependency, and from that edge to the report that supplied it. Reported claims are not proof; Git observations are labeled separately.
+
+**Share safely:** The surrounding `.relay` directory also contains local credentials and potentially private context. Do not upload or commit it. The reproducible fixture is the safest way to demonstrate the graph. Use separate repositories when contexts should not mix.
+
+- [User guide: dashboard, agent setup and handoff](docs/USER-GUIDE.md)
+- [CLI reference](docs/CLI.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [MCP configuration](docs/MCP.md)
+
 ## Requirements
 
 Python 3.10+, Git and a compatible `relate-db` distribution for your OS and architecture. Relay uses a local service and one Relate database per project. It has been tested on Windows; macOS and Linux are supported in the code and installation workflow but have not yet been tested by this build. The local database's working set must fit in memory. Do not open it directly in another process while Relay is running.
