@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relay-context"
+version = "0.1.0"
+description = "Local graph-backed task handoffs for coding agents"
+requires-python = ">=3.10"
+dependencies = ["relate-db>=1.6,<2"]
+
+[project.scripts]
+relay = "relay.cli:main"
+relay-mcp = "relay.mcp_server:main"
+
+[project.gui-scripts]
+relay-desktop = "relay.desktop:main"
+
+[tool.setuptools.packages.find]
+include = ["relay*"]
+
+[tool.setuptools.package-data]
+relay = ["skills/relay/SKILL.md"]

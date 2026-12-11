@@ -166,4 +166,3 @@ python -m unittest discover -s tests -v
 ```
 
 The end-to-end service test requires loopback socket access and Git. Tests cover Relate persistence, graph isolation, report validation, Git snapshots, MCP protocol handling and a local HTTP handoff. They do not establish real-client compatibility or improved agent outcomes.
-

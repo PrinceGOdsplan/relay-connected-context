@@ -1,0 +1,14 @@
+.relay/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+.env
+.env.*
+.codex/
+.cursor/
+.mcp.json
